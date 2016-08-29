@@ -3,8 +3,8 @@ MySQL Proxy provides possibilities to log and rewrite SQL Querries. As the name 
 ##MySQL Proxy and Enterprise Architect
 Follow these steps to use MySQL Proxy with Enterprise Architect (Tested with Version 12):
 
-1. Download the latest release of [MySQL Proxy](https://downloads.mysql.com/archives/proxy/) and extract the archive.
-2. Go into the *bin* Folder and create a file named *code.lua* - To get started, insert the following lines:
+1. **Download** the latest release of [MySQL Proxy](https://downloads.mysql.com/archives/proxy/) and extract the archive.
+2. Go into the *bin* Folder and **create a file** named *code.lua* - To get started, insert the following lines:
     ```lua
   function read_query(packet)
     if string.byte(packet) == proxy.COM_QUERY then
@@ -14,8 +14,10 @@ Follow these steps to use MySQL Proxy with Enterprise Architect (Tested with Ver
     ```
     This is a basic logging script that writes all querries to the console output.
 
-3. Launch MySQL-Proxy with the the following command:
+3. **Launch MySQL-Proxy** with the the following command:
     ```
   mysql-proxy.exe --proxy-backend-addresses=<Your server adress> --proxy-lua-script=<Full path to the code.lua file>
     ```
   It is important to use the full path to the lua file. A relative path might not work!
+
+4. Create a new **ODBC Datasource**. If not specified, the TCP/IP is `localhost`, the port `4040`. Use your login data and the destination database. Also enter the details specified [here](http://www.sparxsystems.com/enterprise_architect_user_guide/8.0/projects_and_teams/setupmysqlodbcdriver.html) (Allow big results, Matched rows instead of affected rows).
