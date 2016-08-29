@@ -23,3 +23,5 @@ Follow these steps to use MySQL Proxy with Enterprise Architect (Tested with Ver
 4. Create a **new ODBC Datasource**. If not specified, the TCP/IP is `localhost`, the port `4040`. Use your login data and the destination database. Also enter the details specified [here](http://www.sparxsystems.com/enterprise_architect_user_guide/8.0/projects_and_teams/setupmysqlodbcdriver.html) (Allow big results, Matched rows instead of affected rows).
 
 5. Launch Enterprise Architect. Create a **new server connection** (*Connect to Server*). Use *Microsoft OLE DB Provider for ODBC Drivers* similar to the [official documentation](http://www.sparxsystems.com/enterprise_architect_user_guide/8.0/projects_and_teams/connecttomysql.html). Use your new ODBC Source as *data source name* and enter your login information.
+
+6. Everything is set up and should work now. Maybe...
