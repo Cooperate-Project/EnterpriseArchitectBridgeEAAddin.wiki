@@ -5,9 +5,15 @@ Follow these steps to use MySQL Proxy with Enterprise Architect (Tested with Ver
 
 1. Download the latest release of [MySQL Proxy](https://downloads.mysql.com/archives/proxy/) and extract the archive.
 2. Go into the *bin* Folder and create a file named code.lua - To get started, insert the following lines:
+```lua
+function read_query(packet)
+  if string.byte(packet) == proxy.COM_QUERY then
+    print(string.sub(packet, 2))
+  end
+end
+```
+This is a basic logging script that writes all querries to the console output.
+3. Launch MySQL-Proxy with the the following command:
+```
 
-	function read_query(packet)
-	if string.byte(packet) == proxy.COM_QUERY then
-	print(string.sub(packet, 2))
-	end
-	end
+```
