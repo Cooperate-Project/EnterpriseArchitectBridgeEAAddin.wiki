@@ -3,4 +3,11 @@ MySQL Proxy provides possibilities to log and rewrite SQL Querries. As the name 
 ##MySQL Proxy and Enterprise Architect
 Follow these steps to use MySQL Proxy with Enterprise Architect (Tested with Version 12):
 
-1.
+1. Download the latest release of [MySQL Proxy](https://downloads.mysql.com/archives/proxy/) and extract the archive.
+2. Go into the *bin* Folder and create a file named code.lua - To get started, insert the following lines:
+
+	function read_query(packet)
+	if string.byte(packet) == proxy.COM_QUERY then
+	print(string.sub(packet, 2))
+	end
+	end
