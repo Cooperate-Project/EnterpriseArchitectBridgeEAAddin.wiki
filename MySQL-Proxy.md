@@ -25,3 +25,9 @@ Follow these steps to use MySQL Proxy with Enterprise Architect (Tested with Ver
 5. Launch Enterprise Architect. Create a **new server connection** (*Connect to Server*). Use *Microsoft OLE DB Provider for ODBC Drivers* similar to the [official documentation](http://www.sparxsystems.com/enterprise_architect_user_guide/8.0/projects_and_teams/connecttomysql.html). Use your new ODBC Source as *data source name* and enter your login information.
 
 6. Everything is set up and should work now. Maybe...
+
+###Connection String
+Another possibility to add the connection in Enterprise Architect is using a connection string like this:
+```
+<connection name> --- DBType=0;Connect=Provider=MSDASQL.1;Password=<password>;Persist Security Info=True;User ID=< username>;Data Source=<odbc source>;Initial Catalog=<table name>;LazyLoad=1;
+```
